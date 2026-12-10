@@ -11,8 +11,10 @@ def parse_header(words, line):
     if len(words) != 5 or words[:3] != ['%%matrixmarket', 'matrix', 'coordinate']:
         raise MatrixError(line, 'header', 'expected Matrix Market matrix coordinate')
     field, symmetry = words[3:]
-    if field not in {'integer', 'real', 'pattern'} or symmetry not in {'general', 'symmetric', 'skew-symmetric'}:
+    if field not in {'integer', 'real', 'pattern', 'complex'} or symmetry not in {'general', 'symmetric', 'skew-symmetric', 'hermitian'}:
         raise MatrixError(line, 'header', 'unsupported field or symmetry')
     if symmetry == 'skew-symmetric' and field == 'pattern':
         raise MatrixError(line, 'header', 'pattern cannot describe skew signs')
+    if symmetry == 'hermitian' and field != 'complex':
+        raise MatrixError(line, 'header', 'Hermitian field must be complex')
     return Header(field, symmetry)

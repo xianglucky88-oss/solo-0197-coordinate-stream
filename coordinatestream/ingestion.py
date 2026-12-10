@@ -9,9 +9,9 @@ from .sizes import parse_size
 from .summation import CoordinateSums
 
 class Ingestion:
-    def __init__(self, limits):
+    def __init__(self, limits, sums=None):
         self.limits, self.header, self.size = limits, None, None
-        self.sums = CoordinateSums()
+        self.sums = CoordinateSums() if sums is None else sums
         self.last_line = 0
 
     def accept(self, line, data):
@@ -30,9 +30,12 @@ class Ingestion:
             for row in expand(entry, self.header.symmetry, line):
                 self.sums.add(*row)
 
-    def output(self):
+    def finish_shape(self):
         line = self.last_line + 1
         if self.size is None:
             raise MatrixError(line, 'truncated', 'matrix header or size missing')
         self.records.finish(line)
-        return pack((self.size.rows, self.size.columns), self.sums.ordered())
+        return self.size.rows, self.size.columns
+
+    def output(self):
+        return pack(self.finish_shape(), self.sums.ordered())

@@ -33,3 +33,16 @@ assert multiply(matrix, (1, 2, 3)) == (21, 0)
 | `python3 -m coordinatestream.demo invalid` | 拒绝超尺寸、超行长和截断输入 |
 
 输入约束及模块索引见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+## 外部归并与复数稀疏导入
+
+坐标流按有限累积条目数溢写，有限路数外部归并并精确消重；复有理输入支持 Hermitian 共轭镜像。
+
+最终 CSR 内存跟随保留坐标增长，临时磁盘配额独立限制；输入失败和超限均清理。
+
+| 已验证工作流 | 行为 |
+| --- | --- |
+| `python3 -m coordinatestream.demo spill_coalesce` | 溢写后跨归并批次精确合并坐标 |
+| `python3 -m coordinatestream.demo enforce_disk_budget` | 可观测磁盘配额终止 |
+| `python3 -m coordinatestream.demo import_hermitian` | Hermitian 摄取生成精确镜像 |
+| `python3 -m coordinatestream.demo fail_late_without_spills` | 晚到错误清除全部私有溢写段 |

@@ -259,6 +259,43 @@
       "entries": [
         "transpose"
       ]
+    },
+    {
+      "id": "complex_exact",
+      "path": "coordinatestream/complex_exact.py",
+      "responsibility": "定义由两个有理数构成的精确复标量",
+      "entries": [
+        "ExactComplex"
+      ]
+    },
+    {
+      "id": "external",
+      "path": "coordinatestream/external.py",
+      "responsibility": "驱动外存导入与最终 CSR 装配",
+      "entries": [
+        "Imported",
+        "read_external"
+      ]
+    },
+    {
+      "id": "external_runs",
+      "path": "coordinatestream/external_runs.py",
+      "responsibility": "管理溢写、归并和临时容量",
+      "entries": [
+        "SpillLimits",
+        "SpillLimit",
+        "MergeStats",
+        "ExternalRuns"
+      ]
+    },
+    {
+      "id": "run_codec",
+      "path": "coordinatestream/run_codec.py",
+      "responsibility": "编码稀疏归并段中的坐标和精确标量",
+      "entries": [
+        "encode_record",
+        "decode_records"
+      ]
     }
   ],
   "workflows": [
@@ -275,10 +312,8 @@
       ],
       "module_ids": [
         "blocks",
-        "contract",
         "coordinates",
         "expansion",
-        "faults",
         "header",
         "identity",
         "ingestion",
@@ -289,7 +324,6 @@
         "offsets",
         "packing",
         "reading",
-        "real",
         "records",
         "scalar",
         "sizes",
@@ -311,11 +345,9 @@
         "调用算法并核对输出及边界结果"
       ],
       "module_ids": [
-        "contract",
         "coordinates",
         "diagonal",
         "expansion",
-        "faults",
         "header",
         "ingestion",
         "integer",
@@ -325,7 +357,6 @@
         "offsets",
         "packing",
         "reading",
-        "real",
         "records",
         "scalar",
         "serialize",
@@ -350,12 +381,10 @@
         "调用算法并核对输出及边界结果"
       ],
       "module_ids": [
-        "contract",
         "coordinates",
         "dense",
         "diagonal",
         "expansion",
-        "faults",
         "header",
         "ingestion",
         "integer",
@@ -366,7 +395,6 @@
         "packing",
         "product",
         "reading",
-        "real",
         "records",
         "scalar",
         "sizes",
@@ -390,10 +418,8 @@
         "调用算法并核对输出及边界结果"
       ],
       "module_ids": [
-        "contract",
         "coordinates",
         "expansion",
-        "faults",
         "header",
         "identity",
         "ingestion",
@@ -426,10 +452,8 @@
         "调用算法并核对输出及边界结果"
       ],
       "module_ids": [
-        "contract",
         "coordinates",
         "expansion",
-        "faults",
         "header",
         "ingestion",
         "integer",
@@ -441,7 +465,6 @@
         "partition",
         "product",
         "reading",
-        "real",
         "records",
         "scalar",
         "sizes",
@@ -474,15 +497,148 @@
         "lexical",
         "linebreaks",
         "mirror",
+        "reading",
+        "records",
+        "scalar",
+        "sizes",
+        "streaming",
+        "summation"
+      ]
+    },
+    {
+      "id": "spill_coalesce",
+      "name": "溢写后跨归并批次精确合并坐标",
+      "entry": "coordinatestream.advanced_demo:spill_coalesce",
+      "success": "溢写后跨归并批次精确合并坐标",
+      "failure": "重复项相消结果要跨溢写批次保持一致",
+      "verification": "python3 -m coordinatestream.demo spill_coalesce",
+      "steps": [
+        "解析",
+        "形成有序运行段",
+        "汇总 CSR"
+      ],
+      "module_ids": [
+        "coordinates",
+        "expansion",
+        "external",
+        "external_runs",
+        "header",
+        "identity",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
         "offsets",
         "packing",
         "reading",
         "real",
         "records",
+        "run_codec",
         "scalar",
         "sizes",
+        "slicing",
         "sparse",
         "streaming",
+        "summation"
+      ]
+    },
+    {
+      "id": "enforce_disk_budget",
+      "name": "可观测磁盘配额终止",
+      "entry": "coordinatestream.advanced_demo:enforce_disk_budget",
+      "success": "可观测磁盘配额终止",
+      "failure": "并存的输入段与归并中的目标段同时占用磁盘",
+      "verification": "python3 -m coordinatestream.demo enforce_disk_budget",
+      "steps": [
+        "写有序段",
+        "计算峰值",
+        "超限清理"
+      ],
+      "module_ids": [
+        "coordinates",
+        "external",
+        "external_runs",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "real",
+        "records",
+        "run_codec",
+        "scalar",
+        "sizes",
+        "summation"
+      ]
+    },
+    {
+      "id": "import_hermitian",
+      "name": "Hermitian 摄取生成精确镜像",
+      "entry": "coordinatestream.advanced_demo:import_hermitian",
+      "success": "Hermitian 摄取生成精确镜像",
+      "failure": "对角虚部以及镜像符号会影响数学有效性",
+      "verification": "python3 -m coordinatestream.demo import_hermitian",
+      "steps": [
+        "解析复有理数",
+        "校验对角",
+        "生成共轭镜像"
+      ],
+      "module_ids": [
+        "complex_exact",
+        "coordinates",
+        "diagonal",
+        "expansion",
+        "external",
+        "external_runs",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "product",
+        "real",
+        "records",
+        "run_codec",
+        "scalar",
+        "sizes",
+        "slicing",
+        "sparse",
+        "statistics",
+        "summation",
+        "symmetry"
+      ]
+    },
+    {
+      "id": "fail_late_without_spills",
+      "name": "晚到错误清除全部私有溢写段",
+      "entry": "coordinatestream.advanced_demo:fail_late_without_spills",
+      "success": "晚到错误清除全部私有溢写段",
+      "failure": "最后一条记录失败也不能留下可复用的部分 CSR",
+      "verification": "python3 -m coordinatestream.demo fail_late_without_spills",
+      "steps": [
+        "溢写多段",
+        "遇到坏记录",
+        "清除中间状态"
+      ],
+      "module_ids": [
+        "coordinates",
+        "external",
+        "external_runs",
+        "faults",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "real",
+        "records",
+        "run_codec",
+        "scalar",
+        "sizes",
         "summation"
       ]
     }
@@ -494,7 +650,11 @@
       "按下三角派生镜像及斜对称处理",
       "重复坐标有理精确合并及零值移除",
       "CSR 结构可计算乘积、转置和行访问",
-      "拒绝超尺寸、超行长和截断输入"
+      "拒绝超尺寸、超行长和截断输入",
+      "溢写后跨归并批次精确合并坐标",
+      "可观测磁盘配额终止",
+      "Hermitian 摄取生成精确镜像",
+      "晚到错误清除全部私有溢写段"
     ]
   }
 }

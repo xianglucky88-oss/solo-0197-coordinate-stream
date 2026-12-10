@@ -38,3 +38,23 @@
 | `coordinatestream/summation.py` | 实现 `CoordinateSums` 对应的运算。 |
 | `coordinatestream/symmetry.py` | 实现 `symmetry` 对应的运算。 |
 | `coordinatestream/transpose.py` | 实现 `transpose` 对应的运算。 |
+
+## 外部归并与复数稀疏导入
+
+坐标流按有限累积条目数溢写，有限路数外部归并并精确消重；复有理输入支持 Hermitian 共轭镜像。
+
+最终 CSR 内存跟随保留坐标增长，临时磁盘配额独立限制；输入失败和超限均清理。
+
+| 已验证工作流 | 行为 |
+| --- | --- |
+| `python3 -m coordinatestream.demo spill_coalesce` | 溢写后跨归并批次精确合并坐标 |
+| `python3 -m coordinatestream.demo enforce_disk_budget` | 可观测磁盘配额终止 |
+| `python3 -m coordinatestream.demo import_hermitian` | Hermitian 摄取生成精确镜像 |
+| `python3 -m coordinatestream.demo fail_late_without_spills` | 晚到错误清除全部私有溢写段 |
+
+| 模块 | 职责 |
+| --- | --- |
+| `coordinatestream/complex_exact.py` | 定义由两个有理数构成的精确复标量 |
+| `coordinatestream/external.py` | 驱动外存导入与最终 CSR 装配 |
+| `coordinatestream/external_runs.py` | 管理溢写、归并和临时容量 |
+| `coordinatestream/run_codec.py` | 编码稀疏归并段中的坐标和精确标量 |

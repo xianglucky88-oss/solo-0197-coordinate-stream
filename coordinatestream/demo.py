@@ -1,3 +1,9 @@
+from .advanced_demo import (
+    spill_coalesce,
+    enforce_disk_budget,
+    import_hermitian,
+    fail_late_without_spills,
+)
 from fractions import Fraction
 from .blocks import split
 from .contract import Limits
@@ -57,6 +63,11 @@ def invalid():
 
 
 WORKFLOWS = {
+    'spill_coalesce': spill_coalesce,
+    'enforce_disk_budget': enforce_disk_budget,
+    'import_hermitian': import_hermitian,
+    'fail_late_without_spills': fail_late_without_spills,
+
     'chunks': chunks,
     'parse': parse,
     'symmetric': symmetric,
