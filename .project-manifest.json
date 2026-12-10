@@ -1,0 +1,500 @@
+{
+  "name": "solo-0197-coordinate-stream",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "blocks",
+      "path": "coordinatestream/blocks.py",
+      "responsibility": "实现 `split` 对应的运算。",
+      "entries": [
+        "split"
+      ]
+    },
+    {
+      "id": "contract",
+      "path": "coordinatestream/contract.py",
+      "responsibility": "实现 `Limits` 对应的运算。",
+      "entries": [
+        "Limits"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "path": "coordinatestream/coordinates.py",
+      "responsibility": "实现 `parse_entry` 对应的运算。",
+      "entries": [
+        "parse_entry"
+      ]
+    },
+    {
+      "id": "dense",
+      "path": "coordinatestream/dense.py",
+      "responsibility": "实现 `dense` 对应的运算。",
+      "entries": [
+        "dense"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "path": "coordinatestream/diagonal.py",
+      "responsibility": "实现 `diagonal` 对应的运算。",
+      "entries": [
+        "diagonal"
+      ]
+    },
+    {
+      "id": "expansion",
+      "path": "coordinatestream/expansion.py",
+      "responsibility": "实现 `coordinates` 对应的运算。",
+      "entries": [
+        "coordinates"
+      ]
+    },
+    {
+      "id": "faults",
+      "path": "coordinatestream/faults.py",
+      "responsibility": "实现 `MatrixError` 对应的运算。",
+      "entries": [
+        "MatrixError"
+      ]
+    },
+    {
+      "id": "header",
+      "path": "coordinatestream/header.py",
+      "responsibility": "实现 `Header`、`parse_header` 对应的运算。",
+      "entries": [
+        "Header",
+        "parse_header"
+      ]
+    },
+    {
+      "id": "identity",
+      "path": "coordinatestream/identity.py",
+      "responsibility": "实现 `fingerprint` 对应的运算。",
+      "entries": [
+        "fingerprint"
+      ]
+    },
+    {
+      "id": "ingestion",
+      "path": "coordinatestream/ingestion.py",
+      "responsibility": "实现 `Ingestion` 对应的运算。",
+      "entries": [
+        "Ingestion"
+      ]
+    },
+    {
+      "id": "integer",
+      "path": "coordinatestream/integer.py",
+      "responsibility": "实现 `parse_int` 对应的运算。",
+      "entries": [
+        "parse_int"
+      ]
+    },
+    {
+      "id": "lexical",
+      "path": "coordinatestream/lexical.py",
+      "responsibility": "实现 `tokens` 对应的运算。",
+      "entries": [
+        "tokens"
+      ]
+    },
+    {
+      "id": "linebreaks",
+      "path": "coordinatestream/linebreaks.py",
+      "responsibility": "实现 `Lines` 对应的运算。",
+      "entries": [
+        "Lines"
+      ]
+    },
+    {
+      "id": "mirror",
+      "path": "coordinatestream/mirror.py",
+      "responsibility": "实现 `expand` 对应的运算。",
+      "entries": [
+        "expand"
+      ]
+    },
+    {
+      "id": "offsets",
+      "path": "coordinatestream/offsets.py",
+      "responsibility": "实现 `row_offsets` 对应的运算。",
+      "entries": [
+        "row_offsets"
+      ]
+    },
+    {
+      "id": "packing",
+      "path": "coordinatestream/packing.py",
+      "responsibility": "实现 `pack` 对应的运算。",
+      "entries": [
+        "pack"
+      ]
+    },
+    {
+      "id": "partition",
+      "path": "coordinatestream/partition.py",
+      "responsibility": "实现 `slice_rows` 对应的运算。",
+      "entries": [
+        "slice_rows"
+      ]
+    },
+    {
+      "id": "product",
+      "path": "coordinatestream/product.py",
+      "responsibility": "实现 `multiply` 对应的运算。",
+      "entries": [
+        "multiply"
+      ]
+    },
+    {
+      "id": "reading",
+      "path": "coordinatestream/reading.py",
+      "responsibility": "实现 `read` 对应的运算。",
+      "entries": [
+        "read"
+      ]
+    },
+    {
+      "id": "real",
+      "path": "coordinatestream/real.py",
+      "responsibility": "实现 `parse_real` 对应的运算。",
+      "entries": [
+        "parse_real"
+      ]
+    },
+    {
+      "id": "records",
+      "path": "coordinatestream/records.py",
+      "responsibility": "实现 `Records` 对应的运算。",
+      "entries": [
+        "Records"
+      ]
+    },
+    {
+      "id": "scalar",
+      "path": "coordinatestream/scalar.py",
+      "responsibility": "实现 `parse_value` 对应的运算。",
+      "entries": [
+        "parse_value"
+      ]
+    },
+    {
+      "id": "serialize",
+      "path": "coordinatestream/serialize.py",
+      "responsibility": "实现 `write_integer` 对应的运算。",
+      "entries": [
+        "write_integer"
+      ]
+    },
+    {
+      "id": "sizes",
+      "path": "coordinatestream/sizes.py",
+      "responsibility": "实现 `Size`、`parse_size` 对应的运算。",
+      "entries": [
+        "Size",
+        "parse_size"
+      ]
+    },
+    {
+      "id": "slicing",
+      "path": "coordinatestream/slicing.py",
+      "responsibility": "实现 `row` 对应的运算。",
+      "entries": [
+        "row"
+      ]
+    },
+    {
+      "id": "sparse",
+      "path": "coordinatestream/sparse.py",
+      "responsibility": "实现 `CSR` 对应的运算。",
+      "entries": [
+        "CSR"
+      ]
+    },
+    {
+      "id": "stacking",
+      "path": "coordinatestream/stacking.py",
+      "responsibility": "实现 `stack_rows` 对应的运算。",
+      "entries": [
+        "stack_rows"
+      ]
+    },
+    {
+      "id": "statistics",
+      "path": "coordinatestream/statistics.py",
+      "responsibility": "实现 `describe` 对应的运算。",
+      "entries": [
+        "describe"
+      ]
+    },
+    {
+      "id": "streaming",
+      "path": "coordinatestream/streaming.py",
+      "responsibility": "实现 `MatrixStream` 对应的运算。",
+      "entries": [
+        "MatrixStream"
+      ]
+    },
+    {
+      "id": "summation",
+      "path": "coordinatestream/summation.py",
+      "responsibility": "实现 `CoordinateSums` 对应的运算。",
+      "entries": [
+        "CoordinateSums"
+      ]
+    },
+    {
+      "id": "symmetry",
+      "path": "coordinatestream/symmetry.py",
+      "responsibility": "实现 `symmetry` 对应的运算。",
+      "entries": [
+        "symmetry"
+      ]
+    },
+    {
+      "id": "transpose",
+      "path": "coordinatestream/transpose.py",
+      "responsibility": "实现 `transpose` 对应的运算。",
+      "entries": [
+        "transpose"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "chunks",
+      "name": "处理 CRLF、末行无换行及任意块边界",
+      "entry": "coordinatestream.demo:chunks",
+      "success": "处理 CRLF、末行无换行及任意块边界",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo chunks",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "blocks",
+        "contract",
+        "coordinates",
+        "expansion",
+        "faults",
+        "header",
+        "identity",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "sizes",
+        "slicing",
+        "sparse",
+        "streaming",
+        "summation"
+      ]
+    },
+    {
+      "id": "parse",
+      "name": "头部、尺寸和记录的计数及行号",
+      "entry": "coordinatestream.demo:parse",
+      "success": "头部、尺寸和记录的计数及行号",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo parse",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "contract",
+        "coordinates",
+        "diagonal",
+        "expansion",
+        "faults",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "serialize",
+        "sizes",
+        "slicing",
+        "sparse",
+        "statistics",
+        "streaming",
+        "summation",
+        "symmetry"
+      ]
+    },
+    {
+      "id": "symmetric",
+      "name": "按下三角派生镜像及斜对称处理",
+      "entry": "coordinatestream.demo:symmetric",
+      "success": "按下三角派生镜像及斜对称处理",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo symmetric",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "contract",
+        "coordinates",
+        "dense",
+        "diagonal",
+        "expansion",
+        "faults",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "product",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "sizes",
+        "slicing",
+        "sparse",
+        "statistics",
+        "streaming",
+        "summation",
+        "symmetry"
+      ]
+    },
+    {
+      "id": "coalesce",
+      "name": "重复坐标有理精确合并及零值移除",
+      "entry": "coordinatestream.demo:coalesce",
+      "success": "重复坐标有理精确合并及零值移除",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo coalesce",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "contract",
+        "coordinates",
+        "expansion",
+        "faults",
+        "header",
+        "identity",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "sizes",
+        "slicing",
+        "sparse",
+        "streaming",
+        "summation"
+      ]
+    },
+    {
+      "id": "csr",
+      "name": "CSR 结构可计算乘积、转置和行访问",
+      "entry": "coordinatestream.demo:csr",
+      "success": "CSR 结构可计算乘积、转置和行访问",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo csr",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "contract",
+        "coordinates",
+        "expansion",
+        "faults",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "partition",
+        "product",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "sizes",
+        "slicing",
+        "sparse",
+        "stacking",
+        "streaming",
+        "summation",
+        "transpose"
+      ]
+    },
+    {
+      "id": "invalid",
+      "name": "拒绝超尺寸、超行长和截断输入",
+      "entry": "coordinatestream.demo:invalid",
+      "success": "拒绝超尺寸、超行长和截断输入",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m coordinatestream.demo invalid",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "contract",
+        "coordinates",
+        "faults",
+        "header",
+        "ingestion",
+        "integer",
+        "lexical",
+        "linebreaks",
+        "mirror",
+        "offsets",
+        "packing",
+        "reading",
+        "real",
+        "records",
+        "scalar",
+        "sizes",
+        "sparse",
+        "streaming",
+        "summation"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "处理 CRLF、末行无换行及任意块边界",
+      "头部、尺寸和记录的计数及行号",
+      "按下三角派生镜像及斜对称处理",
+      "重复坐标有理精确合并及零值移除",
+      "CSR 结构可计算乘积、转置和行访问",
+      "拒绝超尺寸、超行长和截断输入"
+    ]
+  }
+}

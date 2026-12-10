@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q coordinatestream",
+  "workflow_checks": [
+    {
+      "workflow_id": "chunks",
+      "command": "python3 -m coordinatestream.demo chunks"
+    },
+    {
+      "workflow_id": "parse",
+      "command": "python3 -m coordinatestream.demo parse"
+    },
+    {
+      "workflow_id": "symmetric",
+      "command": "python3 -m coordinatestream.demo symmetric"
+    },
+    {
+      "workflow_id": "coalesce",
+      "command": "python3 -m coordinatestream.demo coalesce"
+    },
+    {
+      "workflow_id": "csr",
+      "command": "python3 -m coordinatestream.demo csr"
+    },
+    {
+      "workflow_id": "invalid",
+      "command": "python3 -m coordinatestream.demo invalid"
+    }
+  ]
+}
