@@ -52,3 +52,32 @@ ENV/
 .coverage.*
 htmlcov/
 .DS_Store
+
+# Additional local build and compiler output
+/.build/
+/out/
+/.mesonpy-*/
+/meson-logs/
+/meson-private/
+/meson-info/
+/compile_commands.json
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+.ninja_deps
+.ninja_log
+*.gch
+*.pch
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# Additional local environment files
+.envrc.*
+.env~
+.envrc~
+.pdm-python
+.pdm-build/
+.ipynb_checkpoints/
